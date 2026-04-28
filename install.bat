@@ -1,5 +1,4 @@
 @echo off
-chcp 65001 >nul 2>&1
 title MOU Dashboard - Installer
 
 echo.
@@ -9,7 +8,7 @@ echo   by Afif Syaifullah
 echo  =========================================
 echo.
 
-:: ── Cek PHP ──────────────────────────────────────────
+rem Cek PHP
 where php >nul 2>&1
 if %errorlevel% neq 0 (
     echo [ERROR] PHP tidak ditemukan. Pastikan PHP ada di PATH.
@@ -18,7 +17,7 @@ if %errorlevel% neq 0 (
 )
 echo [OK] PHP ditemukan.
 
-:: ── Cek Composer ─────────────────────────────────────
+rem Cek Composer
 where composer >nul 2>&1
 if %errorlevel% neq 0 (
     echo [ERROR] Composer tidak ditemukan. Install di https://getcomposer.org
@@ -75,10 +74,9 @@ if not exist ".env" (
     echo [OK] .env sudah ada, memperbarui konfigurasi DB...
 )
 
-:: Update .env pakai PowerShell
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$f='.env'; $c=Get-Content $f -Raw; $c=$c -replace '(?m)^DB_CONNECTION=.*','DB_CONNECTION=mysql'; $c=$c -replace '(?m)^DB_HOST=.*','DB_HOST=%DB_HOST%'; $c=$c -replace '(?m)^DB_PORT=.*','DB_PORT=%DB_PORT%'; $c=$c -replace '(?m)^DB_DATABASE=.*','DB_DATABASE=%DB_NAME%'; $c=$c -replace '(?m)^DB_USERNAME=.*','DB_USERNAME=%DB_USER%'; $c=$c -replace '(?m)^DB_PASSWORD=.*','DB_PASSWORD=%DB_PASS%'; Set-Content $f $c -NoNewline"
 
-echo [OK] Konfigurasi DB berhasil ditulis ke .env
+echo [OK] Konfigurasi DB ditulis ke .env
 
 echo.
 echo [..] Menginstall dependencies Composer...
@@ -115,13 +113,11 @@ echo  =========================================
 echo   Instalasi Selesai!
 echo  =========================================
 echo.
-echo  Jalankan server:
-echo    php artisan serve
+echo   Jalankan server  : php artisan serve
+echo   Buka browser     : http://localhost:8000
 echo.
-echo  Akun default:
-echo    admin   / admin123   (Administrator)
-echo    afif    / 12345      (User)
-echo.
-echo  Akses: http://localhost:8000
+echo   Akun default:
+echo     admin  / admin123  (Administrator)
+echo     afif   / 12345     (User)
 echo.
 pause
