@@ -45,19 +45,13 @@ if "%DB_NAME%"=="" set DB_NAME=mou_db
 
 echo.
 echo [..] Membuat database %DB_NAME%...
-
-if "%DB_PASS%"=="" (
-    mysql -h%DB_HOST% -P%DB_PORT% -u%DB_USER% --execute="CREATE DATABASE IF NOT EXISTS %DB_NAME% CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;" 2>nul
-) else (
-    mysql -h%DB_HOST% -P%DB_PORT% -u%DB_USER% -p%DB_PASS% --execute="CREATE DATABASE IF NOT EXISTS %DB_NAME% CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;" 2>nul
-)
+php setup.php %DB_HOST% %DB_PORT% %DB_USER% "%DB_PASS%" %DB_NAME%
 
 if %errorlevel% neq 0 (
-    echo [ERROR] Gagal konek ke MySQL. Pastikan MySQL berjalan dan kredensial benar.
+    echo [ERROR] Gagal membuat database. Cek apakah MySQL sudah jalan di Laragon.
     pause
     exit /b 1
 )
-echo [OK] Database %DB_NAME% siap.
 
 echo.
 echo [..] Menyiapkan file .env...
